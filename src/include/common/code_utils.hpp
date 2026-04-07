@@ -122,6 +122,20 @@
         }                               \
     } while (false)
 
+#define VerifyOrExitDebug(...)          \
+    do                                  \
+    {                                   \
+        if (OT_FIRST_ARG(__VA_ARGS__))  \
+        {                               \
+        }                               \
+        else                            \
+        {                               \
+            LogDebg("%s %d", __func__, __LINE__); \
+            OT_SECOND_ARG(__VA_ARGS__); \
+            goto exit;                  \
+        }                               \
+    } while (false)
+
 /**
  * Unconditionally executes @a ... and branches to the local label 'exit'.
  *
