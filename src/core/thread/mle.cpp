@@ -2285,6 +2285,8 @@ void Mle::HandleUdpReceive(Message &aMessage, const Ip6::MessageInfo &aMessageIn
     SuccessOrExit(error = aMessage.Read(aMessage.GetOffset(), securitySuite));
     aMessage.MoveOffset(sizeof(securitySuite));
 
+    LogDebg("SecuritySuite: %u (no_sec %u), role %u", securitySuite, kNoSecurity, GetRole());
+
     if (securitySuite == kNoSecurity)
     {
         SuccessOrExit(error = aMessage.Read(aMessage.GetOffset(), command));
@@ -2324,6 +2326,8 @@ void Mle::HandleUdpReceive(Message &aMessage, const Ip6::MessageInfo &aMessageIn
 
     IgnoreError(aMessage.Read(aMessage.GetOffset(), command));
     aMessage.MoveOffset(sizeof(command));
+
+    LogDebg("command %u", command);
 
     extAddr.SetFromIid(aMessageInfo.GetPeerAddr().GetIid());
     neighbor = (command == kCommandChildIdResponse) ? mNeighborTable.FindParent(extAddr)

@@ -2687,6 +2687,7 @@ void Mle::HandleDiscoveryRequest(RxInfo &aRxInfo)
     OffsetRange                  offsetRange;
     DiscoveryResponseInfo        responseInfo;
 
+    LogDebg("%s %d", __func__, __LINE__);
     Log(kMessageReceive, kTypeDiscoveryRequest, aRxInfo.mMessageInfo.GetPeerAddr());
 
     discoveryRequestTlv.SetLength(0);
