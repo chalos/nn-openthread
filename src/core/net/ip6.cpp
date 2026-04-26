@@ -1061,7 +1061,16 @@ Error Ip6::SendRaw(OwnedPtr<Message> aMessagePtr)
         if (Get<NetworkData::Leader>().IsOnMesh(header.GetSource()) ||
             Get<Mle::Mle>().IsMeshLocalAddress(header.GetDestination()))
         {
-            VerifyOrExit(Get<ThreadNetif>().HasUnicastAddress(header.GetSource()), error = kErrorDrop);
+            // Local patch: allow host-injected packets destined to our own
+            // unicast addresses to bypass the source-validation drop.  This
+            // unblocks delivering external commissioner traffic (NAT64-mapped
+            // src) to the local Border Agent via SPINEL_PROP_STREAM_NET.
+            // See nn-zephyr fork notes / openthread-issue-draft.
+            if (!Get<ThreadNetif>().HasUnicastAddress(header.GetDestination()))
+            {
+                VerifyOrExit(Get<ThreadNetif>().HasUnicastAddress(header.GetSource()),
+                             error = kErrorDrop);
+            }
         }
     }
 
